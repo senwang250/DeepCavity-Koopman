@@ -50,4 +50,5 @@ The bootstrap verification reproduced all ten historical result rows. Full end-t
 
 ## License
 
-The proposed license is the MIT License, pending author approval.
+
+This project is licensed under the MIT License. See the [LICENSE](LICENSE) file for details.
