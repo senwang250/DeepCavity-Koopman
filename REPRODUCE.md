@@ -16,7 +16,7 @@ For the 53,000 two-plane input, the original Tecplot DAT archive can alternative
 python analyze_053_deep.py --zip path/to/piv_053.zip --out analysis_053
 ```
 
-The original parser expects folders containing `/流向0.1/` and `/流向0.5/`, numbered DAT frames, and the original seven-column Tecplot layout. Request the preprocessed NPZ if the raw export differs. Other spanwise planes used for Supplementary Table S1 are not included in this two-plane preprocessing script. The separate five-plane statistical workflow and initial raw-to-NPZ conversion for Re=81,900 and 85,000 are not included in this author-review package.
+The original parser expects folders containing `/流向0.1/` and `/流向0.5/`, numbered DAT frames, and the original seven-column Tecplot layout. Request the preprocessed NPZ if the raw export differs. Other spanwise planes used for Supplementary Table S1 are not included in this two-plane preprocessing script. The separate five-plane statistical workflow and initial raw-to-NPZ conversion for Re=81,900 and 85,000 are not included in this repository.
 
 ## 2. Re=81,900: representations and forecasts
 
@@ -73,7 +73,7 @@ python plot_figure8_053_matched_reconstruction.py --csv analysis_053_models/053_
 python forecast_053_pca_koopman.py --input analysis_053/053_two_planes_common_roi_40x18.npz --modeldir analysis_053_models --out analysis_053_forecast --seeds 42 43 44
 ```
 
-The helper `summarize_053.py` groups the training output by dimension, plane and method to obtain means and sample SDs. It is a release-time utility; `reference_results/figure3_matched_dimension.csv` is the original saved summary. Only the 50D neural-network runs have three seeds. For exact historical training results use original checkpoints; the historical patience value for the 53,000 run was not captured in the provided metadata (script default 15).
+The helper `summarize_053.py` groups the training output by dimension, plane and method to obtain means and sample SDs. Only the 50D neural-network runs have three seeds. For exact historical training results use original checkpoints; the historical patience value for the 53,000 run was not captured in the provided metadata (script default 15).
 
 ## 4. Re=85,000 and transfer to Re=53,000
 
@@ -102,7 +102,7 @@ python 28_NC_momentum_flux_memory.py
 python plot_final_circulation_flux.py
 ```
 
-Steps 24 and 26 are included because Step28 imports their contour, data loading and causal history functions; separate execution of their exploratory diagnostics is not needed. If original Step26 predictions are present, Step28 additionally checks the baseline against them. The 95%-height line, one-convective-time horizons, validation-only lag selection, and test origins are fixed in the scripts. Results are saved in `NC_stage9_momentum_flux/` and `figures/Final_manuscript/`. Expected values for all six conditions are in `reference_results/figure8_values.csv`. The example uses frame 6225 as a reference time, not necessarily an exact circulation forecast origin.
+Steps 24 and 26 are included because Step28 imports their contour, data loading and causal history functions; separate execution of their exploratory diagnostics is not needed. If original Step26 predictions are present, Step28 additionally checks the baseline against them. The 95%-height line, one-convective-time horizons, validation-only lag selection, and test origins are fixed in the scripts. Results are saved in `NC_stage9_momentum_flux/` and `figures/Final_manuscript/`. The numerical results for all six conditions are reported in Figure 8 of the manuscript. The example uses frame 6225 as a reference time, not necessarily an exact circulation forecast origin.
 
 For replotting without rerunning the fits, request `per_origin.csv`, `scores.csv`, `lag_selection.csv` and the six `<Re>_<plane>_predictions.npz` files from the original `NC_stage9_momentum_flux` directory and run `python plot_final_circulation_flux.py --data path/to/saved/outputs --out check_figure8`. These files contain derived time series and are not distributed here.
 
@@ -121,4 +121,4 @@ For replotting without rerunning the fits, request `per_origin.csv`, `scores.csv
 | Tables 1–2 | Matched-dimension training, frozen reconstruction and transfer forecast scripts in Sections 3–4 |
 | Supplementary Fig. S8 | `15_long_horizon_robustness.py`, `verify_bootstrap.py` |
 
-This mapping identifies the source of the main numerical results, not a guarantee of pixel-identical final figures. Use the saved original experimental inputs and model outputs for exact comparisons. The reference CSVs are aggregated results, not independent datasets or substitute evidence of end-to-end reproduction.
+This mapping identifies the source of the main numerical results, not a guarantee of pixel-identical final figures. Use the saved original experimental inputs and model outputs for exact comparisons.
